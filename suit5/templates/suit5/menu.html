@@ -69,6 +69,9 @@
     {% endif %}
     {% endblock menu_items %}
   </ul>
+  {% if suit_menu_filter %}
+    <p class="nav-filter-empty px-3 py-2" role="status" hidden>{% trans 'No matching navigation items.' %}</p>
+  {% endif %}
   {% block after_menu %}{% endblock %}
 </nav>
 {% endblock nav_wrapper %}

@@ -99,6 +99,7 @@ SUIT_CONFIG = {
     'CONFIRM_UNSAVED_CHANGES': True,
     'LIST_PER_PAGE': 20,
     'MENU_OPEN_FIRST_CHILD': True,
+    'MENU_FILTER': True,
     'MENU': (
         'sites',
         {'app': 'auth', 'icon': 'bi bi-lock', 'models': ('user', 'group')},

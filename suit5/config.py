@@ -20,6 +20,7 @@ def default_config():
         'CONFIRM_UNSAVED_CHANGES': True,
 
         # menu
+        'MENU_FILTER': False,
         'SEARCH_URL': '/admin/auth/user/',
         'SEARCH_AUTOFOCUS': False,
         'MENU_OPEN_FIRST_CHILD': True,

@@ -1,4 +1,4 @@
-{% load static %}{% load suit_tags %}{% load url from suit_compat %}{% suit_dark_theme as show_theme_toggle %}{% suit_conf_value 'ADMIN_NAME' as suit_admin_name %}{% suit_conf_value 'SHOW_REQUIRED_ASTERISK' as suit_show_required_asterisk %}{% suit_conf_value 'SEARCH_URL' as suit_search_url %}{% suit_conf_value 'VERSION' as suit_version %}<!DOCTYPE html>
+{% load static %}{% load suit_tags %}{% load url from suit_compat %}{% suit_dark_theme as show_theme_toggle %}{% suit_conf_value 'ADMIN_NAME' as suit_admin_name %}{% suit_conf_value 'SHOW_REQUIRED_ASTERISK' as suit_show_required_asterisk %}{% suit_conf_value 'SEARCH_URL' as suit_search_url %}{% suit_conf_value 'MENU_FILTER' as suit_menu_filter %}{% suit_conf_value 'VERSION' as suit_version %}<!DOCTYPE html>
 {% block html_start %}<html lang="{{ LANGUAGE_CODE|default:"en-us" }}" {% if LANGUAGE_BIDI %}dir="rtl"{% endif %}>{% endblock %}
 {% block head %}<head>{% endblock %}
   <meta charset="utf-8">
@@ -188,7 +188,9 @@
             <div id="suit-left" class="suit-column d-none d-lg-block">
               {% block quick-search %}
                 {% with search_url=suit_search_url %}
-                  {% if search_url %}
+                  {% if suit_menu_filter %}
+                    {% include 'suit5/menu_filter.html' with menu_id='desktop' %}
+                  {% elif search_url %}
                     <form class="form-search nav-quick-search" autocomplete="off" action="{% if '/' in search_url %}{{ search_url }}{% else %}{% url search_url %}{% endif %}" method="GET">
                       <input type="text" name="q" class="input-medium search-query" id="quick-search">
                       <i class="input-icon bi bi-search"></i>
@@ -214,7 +216,9 @@
               <div class="offcanvas-body">
                 {% block quick-search-mobile %}
                   {% with search_url=suit_search_url %}
-                    {% if search_url %}
+                    {% if suit_menu_filter %}
+                      {% include 'suit5/menu_filter.html' with menu_id='mobile' %}
+                    {% elif search_url %}
                       <form class="form-search nav-quick-search" autocomplete="off" action="{% if '/' in search_url %}{{ search_url }}{% else %}{% url search_url %}{% endif %}" method="GET">
                         <input type="text" name="q" class="input-medium search-query form-control" id="quick-search-mobile" aria-label="{% trans 'Search' %}" placeholder="{% trans 'Search' %}...">
                       </form>

@@ -48,7 +48,7 @@
     }
   }
 
-  .left-nav.desktop-flyouts > .nav > .nav-item:not(.nav-current) > .collapse {
+  .left-nav.desktop-flyouts:not(.nav-filtering) > .nav > .nav-item:not(.nav-current) > .collapse {
     background: var(--suit-box-bg);
     border-radius: 6px;
     box-shadow: var(--suit-surface-shadow);

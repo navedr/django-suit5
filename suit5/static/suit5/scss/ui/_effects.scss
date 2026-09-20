@@ -35,7 +35,7 @@
     transition: background-color 160ms ease, color 160ms ease !important;
   }
 
-  #suit-left .left-nav.desktop-flyouts > .nav > .nav-item.flyout-open:not(.nav-current) > .collapse {
+  #suit-left .left-nav.desktop-flyouts:not(.nav-filtering) > .nav > .nav-item.flyout-open:not(.nav-current) > .collapse {
     animation: suit-flyout-enter 150ms ease-out both !important;
   }
 }

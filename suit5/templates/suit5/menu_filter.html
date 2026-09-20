@@ -1,0 +1,7 @@
+{% load i18n %}
+<div class="nav-quick-search">
+  <input type="search" class="search-query form-control" id="menu-filter-{{ menu_id }}"
+         data-nav-filter="left-nav-{{ menu_id }}" aria-controls="left-nav-{{ menu_id }}"
+         aria-label="{% trans 'Filter navigation' %}" placeholder="{% trans 'Filter navigation' %}"
+         autocomplete="off">
+</div>

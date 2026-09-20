@@ -42,6 +42,7 @@ Configuration sample you can use as a start::
       # 'CONFIRM_UNSAVED_CHANGES': True, # Default True
 
       # menu
+      # 'MENU_FILTER': False,  # Replaces sidebar search when True
       # 'SEARCH_URL': '/admin/auth/user/',
       # 'SEARCH_AUTOFOCUS': False,  # Default False
       # 'MENU_ICONS': {
@@ -116,6 +117,30 @@ Alert will be shown, when you'll try to leave page, without saving changed form 
 
 Menu
 ----
+
+MENU_FILTER
+-----------
+
+Set to ``True`` to replace sidebar search with a live navigation filter on both
+desktop and mobile::
+
+    SUIT_CONFIG = {
+        'MENU_FILTER': True,
+    }
+
+Defaults to ``False``, preserving existing search behavior. When enabled, this
+setting takes precedence over ``SEARCH_URL``: the filter and sidebar search are
+mutually exclusive. It does not affect the search field on model changelists.
+
+Filtering matches visible menu labels without regard to case. Matching a group
+shows all its children; matching a child shows that child and its group. Empty
+groups and separators are hidden while filtering. Matching submenus appear
+inline, including on desktop. Clear the field or press Escape to restore the
+normal navigation and its previous expansion state. No search request is sent.
+
+To hide both sidebar controls, set ``MENU_FILTER`` to ``False`` and ``SEARCH_URL``
+to an empty string.
+
 
 SEARCH_URL
 ^^^^^^^^^^

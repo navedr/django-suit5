@@ -254,7 +254,7 @@
 }
 
 // JavaScript enables flyouts only on wide screens with a precise hover pointer.
-.left-nav.desktop-flyouts > .nav > .nav-item:not(.nav-current) {
+.left-nav.desktop-flyouts:not(.nav-filtering) > .nav > .nav-item:not(.nav-current) {
   > .collapse {
     display: none !important;
     position: fixed;
@@ -280,6 +280,6 @@
   .nav-link:focus-visible { outline: 2px solid var(--suit-link-color); outline-offset: -2px; }
 }
 
-.left-nav.desktop-flyouts > .nav > .nav-current > .collapse {
+.left-nav.desktop-flyouts:not(.nav-filtering) > .nav > .nav-current > .collapse {
   display: block !important;
 }

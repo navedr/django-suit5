@@ -4,6 +4,15 @@ Changelog
 Only important changes are mentioned below. See `commit log <https://github.com/darklow/django-suit/commits/develop>`_, `closed issues <https://github.com/darklow/django-suit/issues?direction=desc&sort=updated&state=closed>`_ and `closed pull
 requests <https://github.com/darklow/django-suit/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aclosed>`_ for full changes.
 
+v0.3.15
+--------------------
+
+* [Feature] Optional ``MENU_FILTER`` replaces sidebar search with live navigation
+  filtering on desktop and mobile. Matching groups and children appear inline;
+  clearing the filter restores the previous navigation state. Defaults to off
+  and takes precedence over ``SEARCH_URL`` when enabled.
+* [UI] Compact navigation filter with an aligned native clear button.
+
 v0.3.14
 --------------------
 

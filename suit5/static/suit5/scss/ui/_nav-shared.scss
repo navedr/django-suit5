@@ -12,6 +12,15 @@
     box-shadow: none;
   }
 
+  // The filter uses the browser's clear button, not a separate search icon.
+  .nav-quick-search .search-query[data-nav-filter] {
+    height: 32px;
+    min-height: 0;
+    padding: 5px 8px;
+    font-size: 12px;
+    line-height: 20px;
+  }
+
   .left-nav > .nav > .nav-item > .nav-link {
     border: 0;
     color: var(--suit-text-color);
@@ -72,5 +81,17 @@
 [data-bs-theme="dark"] {
   #suit-left, #sidebarOffcanvas {
     --suit-menu-selected-text: #b5e4ff;
+  }
+}
+
+// Keep matching children inline without changing their saved collapse state.
+.left-nav.nav-filtering {
+  [hidden] { display: none !important; }
+  > .nav > .nav-item > .collapse,
+  > .nav > .nav-item > .collapsing {
+    display: block !important;
+    height: auto !important;
+    position: static;
+    transition: none;
   }
 }
