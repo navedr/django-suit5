@@ -6,7 +6,7 @@
   {% if show_save %}<button type="submit" class="btn btn-high btn-info" name="_save">{% trans 'Save' %}</button>{% endif %}
   {% endblock %}
   {% block save_and_continue_button %}
-  {% if show_save_and_continue %}<button type="submit" name="_continue" class=" btn btn-high">{% trans 'Save and continue editing' %}</button>{% endif %}
+  {% if show_save_and_continue %}<button type="submit" name="_continue" class=" btn btn-high">{% if can_change %}{% trans 'Save and continue editing' %}{% else %}{% trans 'Save and view' %}{% endif %}</button>{% endif %}
   {% endblock %}
   {% block save_as_new_button %}
   {% if show_save_as_new %}<button type="submit" name="_saveasnew" class="btn">{% trans 'Save as new' %}</button>{%endif%}
@@ -16,14 +16,17 @@
   {% endblock %}
   {% endblock submit_buttons %}
 
+  {% block close_button %}
+  {% if show_close %}
+    {% url opts|admin_urlname:'changelist' as changelist_url %}
+    <a href="{% add_preserved_filters changelist_url %}" class="btn closelink">{% trans 'Close' %}</a>
+  {% endif %}
+  {% endblock %}
+
   {% block delete_button %}
-  {% if show_delete_link %}
-    {% if '1.9'|django_version_lt %}
-      <a href="delete/" class="text-danger deletelink">{% trans "Delete" %}</a>
-    {% else %}
-        {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
-        <a href="{% add_preserved_filters delete_url %}" class="text-danger deletelink">{% trans "Delete" %}</a>
-    {% endif %}
+  {% if show_delete_link and original %}
+    {% url opts|admin_urlname:'delete' original.pk|admin_urlquote as delete_url %}
+    <a href="{% add_preserved_filters delete_url %}" class="text-danger deletelink">{% trans "Delete" %}</a>
   {% endif %}
   {% endblock %}
 </div>

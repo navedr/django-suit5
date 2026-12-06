@@ -17,8 +17,8 @@ Django Suit5 is a modern, sleek admin interface theme for Django. It provides a 
 
 ## Requirements
 
-- Django 3.2+
-- Python 3.8+
+- Django 5.2, 6.0 or 6.1
+- Python 3.12+ (3.12, 3.13, 3.14)
 
 ## Installation
 

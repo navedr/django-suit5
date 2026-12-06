@@ -4,27 +4,17 @@ from django.contrib import admin
 from django.contrib.admin import AdminSite
 from django.http import HttpRequest
 
-try:
-    from django.core.urlresolvers import reverse, resolve
-except ImportError:
-    # For Django >= 2.0
-    from django.urls import reverse, resolve
+from django.urls import reverse, resolve
 
 string_types = (str,)
 
 import re
 import warnings
 from suit5.config import get_config
-from suit5 import utils
 
 register = template.Library()
 
-django_version = utils.django_major_version()
-
-if django_version < (1, 9):
-    simple_tag = register.assignment_tag
-else:
-    simple_tag = register.simple_tag
+simple_tag = register.simple_tag
 
 
 @simple_tag(takes_context=True)
@@ -37,15 +27,9 @@ def get_menu(context, request):
 
     # Try to get app list
     if hasattr(request, 'current_app'):
-        # Django 1.8 uses request.current_app instead of context.current_app
         template_response = get_admin_site(request.current_app).index(request)
     else:
-        try:
-            template_response = get_admin_site(context.current_app).index(request)
-        # Django 1.10 removed the current_app parameter for some classes and functions. 
-        # Check the release notes.
-        except AttributeError:
-            template_response = get_admin_site(context.request.resolver_match.namespace).index(request)
+        template_response = get_admin_site(context.request.resolver_match.namespace).index(request)
 
     try:
         app_list = template_response.context_data['app_list']

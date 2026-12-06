@@ -4,6 +4,15 @@ Changelog
 Only important changes are mentioned below. See `commit log <https://github.com/darklow/django-suit/commits/develop>`_, `closed issues <https://github.com/darklow/django-suit/issues?direction=desc&sort=updated&state=closed>`_ and `closed pull
 requests <https://github.com/darklow/django-suit/pulls?q=sort%3Aupdated-desc+is%3Apr+is%3Aclosed>`_ for full changes.
 
+v1.0.0
+--------------------
+
+* [Breaking] Requires Django 5.2+ and Python 3.12+. Projects on older Django stay on 0.3.x.
+* Tested on Django 5.2, 6.0 and 6.1 with Python 3.12 to 3.14.
+* [Fix] ``submit_line.html`` now renders Django's ``Close`` link and the
+  ``Save and view`` label for view-only users, and only shows ``Delete`` for existing objects.
+* Removed compatibility code for Django < 5.2 from the Python modules and admin templates.
+
 v0.3.15
 --------------------
 

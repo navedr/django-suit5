@@ -4,8 +4,8 @@ Example Django project to test Django Suit5 with Bootstrap 5.
 
 ## Requirements
 
-- Python 3.8+
-- Django 2.2+ (tested with 2.2, works with 3.x and 4.x)
+- Python 3.12+
+- Django 5.2+ (tested with 5.2, 6.0 and 6.1)
 
 ## Quick Start
 
