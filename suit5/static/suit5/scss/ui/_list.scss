@@ -43,14 +43,7 @@
 }
 
 // ACTIONS
-#changelist .actions span.all,
-#changelist .actions span.action-counter,
-#changelist .actions span.clear,
-#changelist .actions span.question {
-  display: none;
-}
-
-#changelist #action-toggle {
+#changelist .actions .hidden {
   display: none;
 }
 

@@ -11,6 +11,11 @@ v1.0.0
 * Tested on Django 5.2, 6.0 and 6.1 with Python 3.12 to 3.14.
 * [Fix] ``submit_line.html`` now renders Django's ``Close`` link and the
   ``Save and view`` label for view-only users, and only shows ``Delete`` for existing objects.
+* [Fix] List actions work with the ``actions.js`` Django has shipped since 3.1: the "select all" checkbox, the
+  selected counter and "Select all N across pages" show again, and lists no longer log ``actions is not a function``.
+* [Fix] Date and time fields match the other fields on Django 6.1, which renders their label as a ``legend`` and the
+  calendar and clock icons as buttons.
+* [Fix] Django's "view related" link is styled like the other related-object links.
 * Removed compatibility code for Django < 5.2 from the Python modules and admin templates.
 
 v0.3.15

@@ -164,11 +164,15 @@ h2.legend,
       vertical-align: top;
       line-height: var(--suit-line-height);
 
-      label {
+      // Django 5+ labels multi-input fields, such as date and time, with a legend.
+      label,
+      legend {
         padding: 0;
         margin: 0;
         color: var(--suit-text-muted);
+        font-size: inherit;
         font-weight: normal;
+        line-height: inherit;
       }
     }
 
@@ -409,7 +413,8 @@ h2.legend,
   .add-related,
   .related-lookup,
   .change-related,
-  .delete-related {
+  .delete-related,
+  .view-related {
     display: inline-block;
     padding: 4px;
     border: 1px solid transparent;
@@ -956,6 +961,15 @@ h3 {
     }
   }
 
+  // Django 6.1 makes the icon a button; before that it was a second link.
+  button {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--suit-link-color);
+    vertical-align: middle;
+  }
+
   // Django's date/clock icon spans - add icon content via Bootstrap Icons
   .date-icon,
   .clock-icon {
@@ -1012,7 +1026,7 @@ h3 {
   }
 
   // Decorative only, and only until DateTimeShortcuts.js runs: Django then inserts its
-  // own icon link, which we promote to the button below. Two buttons would be one too many.
+  // own icon link or button, which we promote to the button below. Two buttons would be one too many.
   .add-on {
     display: inline-flex;
     align-items: center;
@@ -1077,8 +1091,9 @@ h3 {
       }
     }
 
-    // The icon link, promoted to the widget's button.
-    a:last-of-type {
+    // The icon, promoted to the widget's button: a button from Django 6.1, before that the second link.
+    a ~ a,
+    button {
       order: -1;
       display: inline-flex;
       align-items: center;
